@@ -1,0 +1,94 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><!--lernapp--><link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#1f1d1a"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<style>.la-zurueck{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:99;
+font:600 15px system-ui,sans-serif;background:#1f1d1a;color:#fff;border-radius:999px;padding:10px 16px;
+text-decoration:none;box-shadow:0 2px 10px rgba(0,0,0,.25)}</style></head><body>
+<title>BGB SA-Lösung</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;800&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+:root{--bg:#f4f2ee;--paper:#fff;--ink:#1f1d1a;--muted:#6b655c;--line:#e2ddd4;--accent:#6d3fa0;--accent-soft:#ece4f6;--blue:#2f5d8a;--blue-soft:#e3ecf5;--warn:#8a5a00;--warn-soft:#fbf0d6}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#171513;--paper:#211f1c;--ink:#ece7df;--muted:#a59d91;--line:#38342e;--accent:#b79ae6;--accent-soft:#2c2238;--blue:#8fb6e0;--blue-soft:#1d2a38;--warn:#f0c46a;--warn-soft:#3a2f17}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#171513;--paper:#211f1c;--ink:#ece7df;--muted:#a59d91;--line:#38342e;--accent:#b79ae6;--accent-soft:#2c2238;--blue:#8fb6e0;--blue-soft:#1d2a38;--warn:#f0c46a;--warn-soft:#3a2f17}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Source Sans 3",system-ui,sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding-inline:16px;padding-block:28px 64px}
+.eyebrow{font:600 12px "Source Sans 3",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+h1{font:800 clamp(30px,7vw,44px)/1.05 Archivo,sans-serif;margin:6px 0 8px}
+.lead{color:var(--muted);margin:0 0 24px;max-width:60ch}
+h2{font:700 21px Archivo,sans-serif;margin:36px 0 12px;display:flex;gap:10px;align-items:center}
+h2 .num{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--accent);color:#fff;font-size:15px;flex:none}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}
+.term{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.term b{display:block;color:var(--accent);font-size:16px}
+.term span{color:var(--ink);font-size:15.5px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pair .term b{color:var(--blue)}
+.big{font:800 clamp(26px,6vw,34px) Archivo,sans-serif;color:var(--accent);margin:4px 0}
+.tablewrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-variant-numeric:tabular-nums}
+th,td{padding:11px 12px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--accent-soft);font-weight:700;font-size:15px}
+td:not(:first-child),th:not(:first-child){text-align:center}
+td strong{font-size:18px}
+tr:last-child td{border-bottom:0}
+.merk{background:var(--blue-soft);border-left:4px solid var(--blue);border-radius:0 10px 10px 0;padding:12px 16px;margin-top:12px}
+.merk b{color:var(--blue)}
+.warn{background:var(--warn-soft);border-left:4px solid var(--warn);border-radius:0 10px 10px 0;padding:12px 16px;margin-top:14px;font-size:15.5px}
+ul{margin:0;padding-left:20px}
+li{margin:4px 0}
+.measure{display:grid;gap:8px}
+.measure div{display:grid;grid-template-columns:150px 1fr;gap:10px;background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+.measure b{color:var(--accent)}
+@media (max-width:520px){.pair{grid-template-columns:1fr}.measure div{grid-template-columns:1fr;gap:2px}}
+footer{margin-top:40px;color:var(--muted);font-size:14px}
+h3{font:700 17px Archivo,sans-serif;margin:20px 0 8px;color:var(--muted)}.formel{font:700 16px/1.4 "Source Sans 3",sans-serif;background:var(--accent-soft);border-radius:8px;padding:8px 12px;margin-top:4px}td:not(:first-child),th:not(:first-child){text-align:left}
+.qa{background:var(--card,#fff);border:1px solid var(--line,#ddd);border-radius:10px;padding:12px 14px;margin:10px 0}.qa h3{margin:0 0 6px;color:var(--fg,inherit);font-size:16px}.qa .norm{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:700;border-radius:6px;padding:1px 8px;margin-right:6px;font-size:14px}.qa p{margin:6px 0 0}.qa ul{margin:6px 0 0;padding-left:20px}.pruef{display:block;margin-top:6px;font-size:14px;color:#a4561a}
+</style>
+<div class="wrap">
+  <div class="eyebrow">Meisterschule Landshut · BGB</div>
+  <h1>BGB – Lösung der Schulaufgaben-Fragen</h1>
+  <p class="lead">Alle 34 Fragen der Schulaufgabe aus dem Vorjahr, zu jeder Frage der <b>Paragraf</b> und ein <b>Merksatz</b>. Mit ⚠ markierte Stellen im Gesetz oder Heft nachprüfen.</p>
+  <h2><span class="num">1</span>Werkvertrag</h2>
+  <div class="qa"><h3>1. Was ist ein Werkvertrag?</h3><p><span class="norm">§ 631 Abs. 1</span>Der Unternehmer verpflichtet sich zur Herstellung des versprochenen Werks, der Besteller zur Zahlung der vereinbarten Vergütung. Geschuldet ist der <b>Erfolg</b>, nicht nur die Tätigkeit.</p></div>
+  <div class="qa"><h3>2. Wie muss ein Werkvertrag aussehen?</h3><p>Der Werkvertrag ist grundsätzlich <b>formfrei</b>. Nötig sind Angebot und Annahme, also eine Einigung über das Werk und die Vergütung.<span class="pruef">⚠ Frage ist unklar gestellt.</span></p></div>
+  <div class="qa"><h3>3. Übliche Vergütung, wer legt sie fest?</h3><p><span class="norm">§ 632 Abs. 2</span>Ist die Höhe nicht bestimmt, gilt die <b>Taxe</b> (amtlich festgelegt), sonst die <b>übliche Vergütung</b> (Marktpreis am Ort bei Vertragsschluss). Nach Abs. 1 gilt eine Vergütung als stillschweigend vereinbart, wenn die Herstellung nur gegen Vergütung zu erwarten ist.</p></div>
+  <div class="qa"><h3>4. Wann ist die Vergütung fällig?</h3><p><span class="norm">§ 641 Abs. 1 S. 1</span>Bei <b>Abnahme</b> des Werks. Der Unternehmer ist vorleistungspflichtig.</p></div>
+  <div class="qa"><h3>5. Wem gehört das Werk nach Erbringung?</h3><p><span class="norm">§ 946 i. V. m. § 94</span>Dem <b>Grundstückseigentümer</b>, weil das Werk durch die Verbindung mit dem Grundstück wesentlicher Bestandteil wird. Merke: Eigentümer, nicht Besitzer.</p></div>
+  <div class="qa"><h3>6. Wofür Abschlagszahlungen?</h3><p><span class="norm">§ 632a Abs. 1 S. 1</span>In Höhe des <b>Wertes der erbrachten</b> und nach dem Vertrag geschuldeten Leistungen.</p></div>
+  <div class="qa"><h3>7. Wer trägt die Beweislast für vertragsgerechte Leistung?</h3><p><span class="norm">§ 632a Abs. 1 S. 3</span>Der <b>Unternehmer</b>, bis zur Abnahme.</p></div>
+  <div class="qa"><h3>8. Wie muss eine Abschlagszahlung aussehen?</h3><p><span class="norm">§ 632a Abs. 1 S. 5</span>Die Leistungen sind durch eine <b>Aufstellung</b> nachzuweisen, die eine rasche und sichere Beurteilung ermöglicht. Sind Leistungen nicht vertragsgemäß, darf der Besteller einen angemessenen Teil verweigern (S. 2).</p></div>
+  <div class="qa"><h3>9. Wie sieht ein Vertrag aus?</h3><p><span class="norm">§§ 145 ff.</span>Ein Vertrag kommt durch zwei übereinstimmende Willenserklärungen zustande: <b>Angebot und Annahme</b>.<span class="pruef">⚠ Frage ist unklar gestellt.</span></p></div>
+  <div class="qa"><h3>10. Wie können Sie Ihr Unternehmerrisiko einschränken?</h3><ul><li>§ 632a Abschlagszahlung</li><li>§ 647 Unternehmerpfandrecht an beweglichen Sachen des Bestellers</li><li>§ 650e Sicherungshypothek</li><li>§ 650f Bauhandwerkersicherung</li></ul><span class="pruef">⚠ Welche Normen im Unterricht verlangt werden, im Heft prüfen.</span></div>
+  <div class="qa"><h3>11. Wann haben Sie vertragsgerecht geleistet?</h3><p><span class="norm">§ 633 Abs. 1</span>Wenn das Werk <b>frei von Sach- und Rechtsmängeln</b> ist.</p></div>
+  <div class="qa"><h3>12. Welche Möglichkeiten hat der Besteller bei Mängeln?</h3><p><span class="norm">§ 634</span>Fünf Rechte:<ul><li>Nacherfüllung (§ 635)</li><li>Selbstvornahme (§ 637)</li><li>Rücktritt (§ 636 i. V. m. §§ 323, 326 Abs. 5)</li><li>Minderung (§ 638)</li><li>Schadensersatz bzw. Aufwendungsersatz (§§ 636, 280 ff., 284)</li></ul></p></div>
+  <div class="qa"><h3>13. Wann verfallen die Mängelansprüche?</h3><p><span class="norm">§ 634a</span>Sie <b>verjähren</b>, sie verfallen nicht. Bauwerk: <b>5 Jahre</b>. Sachen und deren Veränderung: <b>2 Jahre</b>. Sonst regelmäßige Frist (3 Jahre). Beginn: <b>Abnahme</b> (§ 634a Abs. 2).<span class="pruef">⚠ Absätze im Gesetz kontrollieren.</span></p></div>
+  <div class="qa"><h3>14. Wie sieht eine Nacherfüllung aus?</h3><p><span class="norm">§ 635</span>Der <b>Unternehmer wählt</b> zwischen Mangelbeseitigung (Nachbesserung) und Neuherstellung. Er trägt die dafür nötigen Aufwendungen. Er darf die Nacherfüllung verweigern, wenn sie nur mit unverhältnismäßigen Kosten möglich ist.</p></div>
+  <div class="qa"><h3>15. Formel zur Minderung</h3><p><span class="norm">§ 638 Abs. 3</span></p><div class="formel">geminderte Vergütung = vereinbarte Vergütung × Wert mangelhaft ÷ Wert mangelfrei</div><p>Als Verhältnis: Wert mangelfrei : Wert mangelhaft = vereinbarte Vergütung : geminderte Vergütung.</p></div>
+  <div class="qa"><h3>16. Garantie und Gewährleistung</h3><p><span class="norm">§§ 633 ff. / § 443</span><b>Gewährleistung</b> ist gesetzlich und gilt automatisch. Eine <b>Garantie</b> ist eine freiwillige, vertragliche Zusage, z. B. für eine bestimmte Beschaffenheit oder Haltbarkeit. Sie kommt zusätzlich zur Gewährleistung.</p></div>
+  <div class="qa"><h3>17. Was ist ein unwesentlicher Mangel?</h3><p><span class="norm">§ 640 Abs. 1 S. 2</span>Ein Mangel, der die Gebrauchstauglichkeit <b>nicht erheblich</b> beeinträchtigt. Der Besteller darf deswegen die Abnahme <b>nicht verweigern</b>.</p></div>
+  <div class="qa"><h3>18. Formen der Abnahme</h3><p><span class="norm">§ 640</span></p><ul><li><b>ausdrücklich</b> (Erklärung)</li><li><b>konkludent</b> (durch Verhalten, z. B. Einzug oder Zahlung ohne Vorbehalt)</li><li><b>fiktiv</b> (§ 640 Abs. 2, nach gesetzter Frist ohne Mangelrüge)</li><li><b>förmlich</b> (wenn vereinbart)</li><li><b>Teilabnahme</b> (§ 641 Abs. 1 S. 2)</li></ul></div>
+  <div class="qa"><h3>19. Der Besteller kündigt jederzeit. Was steht dem Unternehmer zu?</h3><p><span class="norm">§ 648</span>Die vereinbarte Vergütung, abzüglich ersparter Aufwendungen und anderweitigem Erwerb (S. 2).<div class="formel">Vergütung = vereinbarte Vergütung − ersparte Aufwendungen − anderweitiger Erwerb</div><p>Für den nicht erbrachten Teil werden <b>5 %</b> der darauf entfallenden Vergütung vermutet (S. 3).</p></p></div>
+  <div class="qa"><h3>20. Was ist ein abgrenzbarer Teil?</h3><p><span class="norm">§ 648a Abs. 2</span>Eine <b>Teilkündigung</b> (aus wichtigem Grund) ist nur für einen abgrenzbaren Teil des geschuldeten Werks möglich.</p></div>
+  <div class="qa"><h3>21. Wann tritt eine wesentliche Überschreitung ein?</h3><p><span class="norm">§ 649 Abs. 1</span>Kostenanschlag ohne Gewähr. Als Faustregel etwa <b>10 bis 20 %</b> über dem Anschlag. Folge: Kündigt der Besteller deswegen, hat der Unternehmer nur den Anspruch nach § 645 Abs. 1. Abs. 2 ist die <b>Anzeigepflicht</b>: Der Unternehmer muss eine zu erwartende Überschreitung unverzüglich anzeigen.<span class="pruef">⚠ Prozentwert im Heft prüfen.</span></p></div>
+  <h2><span class="num">2</span>Bauvertrag</h2>
+  <div class="qa"><h3>1. Was ist ein Bauvertrag?</h3><p><span class="norm">§ 650a Abs. 1</span>Ein Vertrag über die <b>Herstellung, Wiederherstellung, Beseitigung oder den Umbau</b> eines Bauwerks, einer Außenanlage oder eines Teils davon. Instandhaltung zählt nur dazu, wenn das Werk für Konstruktion, Bestand oder bestimmungsgemäßen Gebrauch von wesentlicher Bedeutung ist (Abs. 2).</p></div>
+  <div class="qa"><h3>2. Wann ist beim Bauvertrag die Vergütung fällig?</h3><p><span class="norm">§ 650g Abs. 4</span>Wenn der Besteller das Werk <b>abgenommen</b> hat (oder die Abnahme nach § 641 Abs. 2 entbehrlich ist) <b>und</b> der Unternehmer eine <b>prüffähige Schlussrechnung</b> erteilt hat. Beide Voraussetzungen müssen vorliegen.</p></div>
+  <div class="qa"><h3>3. Wann ist die Schlussrechnung prüffähig?</h3><p><span class="norm">§ 650g Abs. 4 S. 2 und 3</span>Sie enthält eine übersichtliche Aufstellung der erbrachten Leistungen und ist für den Besteller nachvollziehbar. Sie gilt als prüffähig, wenn der Besteller nicht innerhalb von <b>30 Tagen</b> nach Zugang begründete Einwendungen gegen die Prüffähigkeit erhebt.</p></div>
+  <div class="qa"><h3>4. Sicherungshypothek und Bauhandwerkersicherung</h3><p><span class="norm">§§ 650e, 650f</span></p><ul><li><b>Sicherungshypothek</b> (§ 650e): dingliche Sicherheit am Baugrundstück des Bestellers. Setzt voraus, dass der Besteller Eigentümer ist. Gesichert wird der Teil der Vergütung, der den erbrachten Leistungen entspricht.</li><li><b>Bauhandwerkersicherung</b> (§ 650f): Sicherheit für die vereinbarte, noch nicht gezahlte Vergütung, z. B. durch Bankbürgschaft. Unabhängig vom Grundstückseigentum.</li></ul></div>
+  <div class="qa"><h3>5. Vorteil der Bauhandwerkersicherung</h3><p><span class="norm">§ 650f Abs. 5</span>Sie sichert auch <b>noch nicht erbrachte</b> Leistungen. Sie ist nicht vom Grundstück abhängig. Bleibt die Sicherheit aus, kann der Unternehmer nach Fristsetzung die <b>Leistung verweigern oder kündigen</b>. Das setzt Druck auf den Besteller.</p></div>
+  <div class="qa"><h3>6. Formel für die Bauhandwerkersicherung</h3><p><span class="norm">§ 650f Abs. 1</span>Gesichert wird die vereinbarte, noch nicht gezahlte Vergütung (auch aus Zusatzaufträgen) einschließlich Nebenforderungen, pauschal mit 10 % angesetzt.<div class="formel">Sicherheit = (vereinbarte Vergütung − bereits gezahlt) × 1,10</div><p>Die üblichen Kosten der Sicherheit erstattet der Unternehmer bis höchstens <b>2 % pro Jahr</b> (Abs. 3).</p></p></div>
+  <div class="qa"><h3>7. Wann können Sie die Bauhandwerkersicherung fordern, und wie lange?</h3><p><span class="norm">§ 650f</span>Nach Vertragsschluss, auch nach der Abnahme, <b>solange die Vergütung noch nicht gezahlt</b> ist.<span class="pruef">⚠ „Wie lange“ und die Ausnahmen (z. B. Verbraucher, § 650f Abs. 6) im Gesetz prüfen.</span></p></div>
+  <div class="qa"><h3>8. Kann man einen Bauvertrag kündigen?</h3><p><span class="norm">§§ 648, 648a, 650h</span>Ja.<ul><li>Besteller <b>jederzeit</b> bis zur Vollendung (§ 648)</li><li>beide aus <b>wichtigem Grund</b> (§ 648a)</li><li>Unternehmer nach erfolgloser Frist zur Sicherheit (§ 650f Abs. 5)</li></ul><p>Die Kündigung braucht die <b>Schriftform</b> (§ 650h).</p></p></div>
+  <h2><span class="num">3</span>Verbraucherbauvertrag</h2>
+  <div class="qa"><h3>1. Was ist ein Verbraucherbauvertrag?</h3><p><span class="norm">§ 650i Abs. 1</span>Ein Vertrag, durch den der Unternehmer von einem <b>Verbraucher</b> zum <b>Bau eines neuen Gebäudes</b> oder zu <b>erheblichen Umbaumaßnahmen</b> an einem bestehenden Gebäude verpflichtet wird. Er bedarf der <b>Textform</b> (Abs. 2). Er ist enger als der Bauvertrag.</p></div>
+  <div class="qa"><h3>2. Was ist eine Baubeschreibung?</h3><p><span class="norm">§ 650j</span>Der Unternehmer muss dem Verbraucher <b>rechtzeitig vor Vertragsschluss</b> eine Beschreibung des geplanten Bauvorhabens in <b>Textform</b> geben. Sie wird Vertragsinhalt (§ 650k). Unklarheiten gehen zu Lasten des Unternehmers (§ 650k Abs. 2).</p></div>
+  <div class="qa"><h3>3. Drei Inhalte der Baubeschreibung</h3><p><span class="norm">Art. 249 § 2 EGBGB</span>Zum Beispiel:<ul><li>allgemeine Beschreibung des Gebäudes, Art und Umfang der Leistungen</li><li>Ansichtszeichnungen, Grundrisse und Schnitte mit Maßen</li><li>Angaben zum Baukörper (Gründung, Wände, Decken, Dach)</li><li>Zeitpunkt der Fertigstellung</li></ul><span class="pruef">⚠ Im EGBGB nachschlagen.</span></p></div>
+  <div class="qa"><h3>4. Was ist ein Wertersatz?</h3><p><span class="norm">§ 357e</span>Bei Widerruf (14 Tage, § 650l) muss der Verbraucher Wertersatz leisten, wenn die Rückgabe der bis dahin erbrachten Leistung ihrer Natur nach ausgeschlossen ist, z. B. bei eingebauten Bauleistungen. Grundlage ist die <b>vereinbarte Vergütung</b>. Ist sie unverhältnismäßig hoch, gilt der <b>Marktwert</b>. (Früher § 357d.)</p></div>
+  <div class="qa"><h3>5. Wann müssen Nachweise ausgehändigt werden?</h3><p><span class="norm">§ 650n</span>Rechtzeitig <b>vor Beginn der Ausführung</b> der jeweiligen Leistung (Abs. 1) und <b>spätestens bei Fertigstellung</b> (Abs. 2). Das gilt auch, wenn ein Dritter, z. B. ein Darlehensgeber, Nachweise verlangt (Abs. 3).<span class="pruef">⚠ Genaue Fristen in Abs. 1 und 2 nachlesen.</span></p></div>
+  <footer>Lösung von Lorenz, Stand 01.12.2026, nach dem Gesetzestext (BGB/EGBGB). Ohne Gewähr – im eigenen BGB nachschlagen. Was im Unterricht anders erklärt wurde, gilt.</footer>
+</div>
+
+<a class="la-zurueck" href="../index.html">← Übersicht</a>
+<script>if("serviceWorker" in navigator)navigator.serviceWorker.register("../sw.js");</script></body></html>
