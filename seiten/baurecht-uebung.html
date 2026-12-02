@@ -86,7 +86,7 @@ footer{margin-top:36px;color:var(--muted);font-size:14px}
     <button id="reset" type="button">Diesen Teil zurücksetzen</button>
   </div>
   <div id="list"></div>
-  <footer>Stoff aus deinem Baurecht-Heft und dem CAD-Hefteintrag „Lageplan“. Aufgaben neu erstellt am 26.11.2026 für die SA am 04.12.2026.</footer>
+  <footer>Stoff aus deinem Baurecht-Heft, den Übungen 01–03 und dem CAD-Hefteintrag „Lageplan“. Aufgaben neu erstellt am 26.11.2026, ergänzt am 02.12.2026 (Übung 02 komplett, Übung 03 § 34/35), für die SA am 04.12.2026.</footer>
 </div>
 <script>
 const JN=["ja","nein"], PO=["privat","öffentlich"], VG=["Vollgeschoss","kein Vollgeschoss"], ZU=["zulässig","nicht zulässig"];
@@ -191,11 +191,62 @@ const Q=[
  e:"Umgriff <b>mind. 50 m</b>. Das Gebäude wird an <b>mind. 2 verschiedene Grenzsteine</b> angebunden."},
 {t:"Lageplan",q:"Nenne fünf Dinge, die in einen Lageplan gehören.",f:[{l:"Deine Antwort",frei:1}],
  m:"z. B. Nordpfeil · Umgriff mind. 50 m · Eigentümer mit Flurnummer und Grundstücksgröße · Nachbarn · Straßen mit Straßenklasse · Außenmaße mit Anbindemaßen · Firstrichtung · Nutzung und Geschosse (z. B. WH E+1) · Außenanlagen · Zufahrten · Stellplätze · Baulinien und Baugrenzen.",
- e:"Zähl selbst nach: Hast du mindestens fünf davon?"}
+ e:"Zähl selbst nach: Hast du mindestens fünf davon?"},
+// ---------- Bebauungsplan (Übung 02, ergänzt) ----------
+{t:"Bebauungsplan",q:"In der Nutzungsschablone steht <b>WA · o · E · SD 20°–27°</b>. Was bedeuten die Zeichen?",f:[
+ {l:"o",w:["offene Bauweise (mit Grenzabstand)","geschlossene Bauweise","ohne Dach"],a:0},
+ {l:"E",w:["nur Einzelhäuser","Erdgeschoss","Einfahrt"],a:0},
+ {l:"SD",w:["Satteldach","Sonderdach","Stellplatz-Dach"],a:0},
+ {l:"Dachneigung mindestens",z:20,u:"°"},{l:"Dachneigung höchstens",z:27,u:"°"}],
+ e:"<b>o</b> = offene Bauweise (Gebäude mit Grenzabständen) · <b>E</b> = nur Einzelhäuser zulässig · <b>SD 20°–27°</b> = Satteldach mit mind. 20° und höchstens 27° Dachneigung."},
+{t:"Bebauungsplan",q:"Was muss ein <b>qualifizierter Bebauungsplan</b> festsetzen?",f:[
+ {l:"Art der baulichen Nutzung",w:JN,a:0},{l:"Maß der baulichen Nutzung",w:JN,a:0},{l:"überbaubare Grundstücksflächen",w:JN,a:0},{l:"(örtliche) Verkehrsflächen",w:JN,a:0},{l:"Farbe der Fassade",w:JN,a:1},{l:"Name des Bauherrn",w:JN,a:1}],
+ e:"Vier Dinge: <b>Art</b> und <b>Maß</b> der baulichen Nutzung, <b>überbaubare Grundstücksflächen</b>, <b>Verkehrsflächen</b> (§ 30 Abs. 1 BauGB). Dann richtet sich die Zulässigkeit nach <b>§ 30</b>."},
+{t:"Bebauungsplan",q:"Das Grundstück <b>229/1</b> liegt direkt neben dem Bebauungsplan, aber <b>außerhalb</b>. Wonach richtet sich, was dort gebaut werden darf?",f:[
+ {l:"Antwort",w:["§ 30 BauGB, wie im Plan","§ 34 BauGB, es muss sich in die Umgebung einfügen","gar nicht, dort ist Bauverbot"],a:1}],
+ e:"Nach <b>§ 34 Abs. 1 BauGB</b>: Gebäude müssen sich nach Art und Maß der baulichen Nutzung, Bauweise und überbaubarer Grundstücksfläche in die nähere Umgebung einfügen. Die Häuser im Bebauungsplan gehören zu dieser Umgebung."},
+{t:"Bebauungsplan",q:"Welche <b>sonstigen Vorgaben</b> kann man aus dem Bebauungsplan von Übung 02 ablesen? Nenne möglichst viele.",f:[{l:"Deine Antwort",frei:1}],
+ m:"Satteldach 20°–27° · offene Bauweise · nur Einzelhäuser · Außenmaße der Gebäude · neu zu pflanzende Bäume · Erschließungsstraße mit Wendehammer · Lage der Stellplätze/Garagen · Zufahrten zu Garagen · Firstlinien · Flurnummern · Höhenlage EG (OKFFB) · rückzubauende Gebäude · räumliche Abgrenzung des Bebauungsplans.",
+ e:"Aus deiner Lösung zu Übung 02, Frage 6. Wie viele hattest du?"},
+// ---------- Innen- und Außenbereich (Übung 03) ----------
+{t:"Innen/Außen",q:"Nach welchem Paragrafen richtet sich, ob gebaut werden darf?",f:[
+ {l:"Grundstück im Gebiet eines qualifizierten Bebauungsplans",w:["§ 30","§ 34","§ 35"],a:0},
+ {l:"Grundstück in einem im Zusammenhang bebauten Ortsteil, ohne Bebauungsplan (Innenbereich)",w:["§ 30","§ 34","§ 35"],a:1},
+ {l:"Grundstück außerhalb von Ortsteilen, z. B. Acker (Außenbereich)",w:["§ 30","§ 34","§ 35"],a:2}],
+ e:"<b>§ 30</b> = Bebauungsplan · <b>§ 34</b> = Innenbereich · <b>§ 35</b> = Außenbereich (alles BauGB)."},
+{t:"Innen/Außen",q:"Im Innenbereich (§ 34) muss sich ein neues Haus in die Umgebung <b>einfügen</b>. Wonach wird das beurteilt?",f:[
+ {l:"Art der baulichen Nutzung",w:JN,a:0},{l:"Maß der baulichen Nutzung",w:JN,a:0},{l:"Bauweise",w:JN,a:0},{l:"Grundstücksfläche, die überbaut werden soll",w:JN,a:0},{l:"Wie viele Leute dort wohnen",w:JN,a:1},{l:"Welche Baufirma baut",w:JN,a:1}],
+ e:"Vier Kriterien: <b>Art</b> und <b>Maß</b> der baulichen Nutzung, <b>Bauweise</b>, <b>überbaute Grundstücksfläche</b> (§ 34 Abs. 1 BauGB)."},
+{t:"Innen/Außen",q:"Was muss im Innenbereich (§ 34) <b>außerdem</b> erfüllt sein?",f:[
+ {l:"Erschließung gesichert",w:JN,a:0},{l:"Ortsbild nicht beeinträchtigt",w:JN,a:0},{l:"Bauherr wohnt schon in der Gemeinde",w:JN,a:1}],
+ e:"Die <b>Erschließung</b> muss gesichert sein, und das <b>Ortsbild</b> darf nicht beeinträchtigt werden (§ 34 Abs. 1 BauGB). Wo der Bauherr wohnt, spielt keine Rolle."},
+{t:"Innen/Außen",q:"Was ist eine <b>Klarstellungssatzung</b> (§ 34 Abs. 4 Satz 1 Nr. 1 BauGB)?",f:[
+ {l:"Antwort",w:["Die Gemeinde legt fest, wo der Innenbereich endet und der Außenbereich beginnt","Ein Bebauungsplan mit GRZ und GFZ","Eine Genehmigung für ein einzelnes Haus"],a:0}],
+ e:"Mit der Klarstellungssatzung legt die Gemeinde die <b>Grenze zwischen Innenbereich (§ 34) und Außenbereich (§ 35)</b> verbindlich fest. Beispiel: „Landshut West – Schwaigerstraße“, Nr. 02-31."},
+{t:"Innen/Außen",q:"Im Übersichtsplan der Klarstellungssatzung Landshut West: Was bedeutet …",f:[
+ {l:"… die gelbe Fläche?",w:["Innenbereich nach § 34","Außenbereich nach § 35","Bebauungsplan nach § 30"],a:0},
+ {l:"… die rote Linie?",w:["Klarstellungslinie: trennt Innen- vom Außenbereich","Grundstücksgrenze","Bahnstromleitung"],a:0},
+ {l:"… die dicke schwarze Umrandung?",w:["Geltungsbereich der Satzung","Baugrenze","Straße"],a:0}],
+ e:"<b>Gelb</b> = im Zusammenhang bebauter Ortsteil (§ 34) · <b>rote Linie</b> = Klarstellungslinie · <b>dicke Umrandung</b> = Geltungsbereich der Satzung (Planzeichen 1). Alles außerhalb von Gelb ist Außenbereich (§ 35)."},
+{t:"Innen/Außen",q:"Übung 03, Frage 1: Grundstück <b>2344/8</b> liegt im gelben Bereich. Es gibt keinen Bebauungsplan.",f:[
+ {l:"Welcher Paragraf gilt?",w:["§ 30","§ 34","§ 35"],a:1},
+ {l:"Art der baulichen Nutzung hier",w:["Wohnbebauung","Gewerbe","Landwirtschaft"],a:0},
+ {l:"Bauweise hier",w:["offene Bauweise (Grenzabstände)","geschlossene Bauweise"],a:0}],
+ e:"Innenbereich → <b>§ 34</b>. Ein Wohnhaus ist genehmigungsfähig, wenn es sich einfügt: Art = <b>Wohnbebauung</b>, Maß und überbaubare Fläche <b>wie die Nachbargrundstücke</b>, <b>offene Bauweise</b>. Dazu Erschließung gesichert, Ortsbild nicht beeinträchtigt."},
+{t:"Innen/Außen",q:"Schreib die Antwort zu Übung 03, Frage 1 ganz aus: Unter welchen Bedingungen ist ein neues Wohnhaus auf <b>2344/8</b> genehmigungsfähig?",f:[{l:"Deine Antwort",frei:1}],
+ m:"Zulässig, wenn es sich nach <b>Art und Maß der baulichen Nutzung, der Bauweise und der Grundstücksfläche, die überbaut werden soll</b>, in die Eigenart der näheren Umgebung <b>einfügt</b>. Die <b>Erschließung</b> muss gesichert sein, das <b>Ortsbild</b> darf nicht beeinträchtigt werden. Art: Wohnbebauung · Maß: wie Nachbargrundstücke · Bauweise: offen · überbaubare Fläche: wie Nachbargrundstücke.",
+ e:"Das ist deine Lösung aus dem Heft (§ 34 Abs. 1 BauGB)."},
+{t:"Innen/Außen",q:"Übung 03, Frage 2: Grundstück <b>2335/11</b> liegt südlich, außerhalb der gelben Fläche. Kein Bebauungsplan.",f:[
+ {l:"Welcher Paragraf gilt?",w:["§ 30","§ 34","§ 35"],a:2},
+ {l:"Ist ein normales Wohnhaus dort genehmigungsfähig?",w:["ja, wie im Innenbereich","in der Regel nicht"],a:1}],
+ e:"Außenbereich → <b>§ 35</b>. Ein normales Wohnhaus ist dort <b>nicht privilegiert</b> und beeinträchtigt in der Regel öffentliche Belange (z. B. Flächennutzungsplan, Splittersiedlung, § 35 Abs. 3) → in der Regel <b>nicht genehmigungsfähig</b>. <i>Achtung: Diese Frage ist in deinem Heft noch leer. Die Lösung ist von Claude nach § 35 BauGB, bitte mit dem Lehrer abgleichen.</i>"},
+{t:"Innen/Außen",q:"Was darf im Außenbereich (§ 35) am ehesten gebaut werden?",f:[
+ {l:"Antwort",w:["Ein Einfamilienhaus für einen Angestellten","Ein Stall für einen landwirtschaftlichen Betrieb","Eine Reihenhaussiedlung"],a:1}],
+ e:"Im Außenbereich sind vor allem <b>privilegierte Vorhaben</b> zulässig, z. B. für <b>Land- und Forstwirtschaft</b> (§ 35 Abs. 1 Nr. 1 BauGB), wenn öffentliche Belange nicht entgegenstehen und die Erschließung gesichert ist."}
 ];
 Q.forEach((q,i)=>q.id=i);
 
-const TEILE=["Überblick","Baugebiete","Rechnen","Vollgeschoss","Bebauungsplan","Lageplan"];
+const TEILE=["Überblick","Baugebiete","Rechnen","Vollgeschoss","Bebauungsplan","Innen/Außen","Lageplan"];
 const AKTIV=(window.__TEIL&&__TEIL.length)?TEILE.filter(t=>__TEIL.includes(t)):TEILE;
 const SECS=AKTIV.length>1?["Alle",...AKTIV]:AKTIV;
 const KEY="baurecht-uebung-v1";
